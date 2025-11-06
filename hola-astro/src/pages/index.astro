@@ -1,0 +1,21 @@
+---
+import Card from "../components/Card.astro"
+import Titulo from "../components/Titulo.astro"
+import Layout from "../layouts/Layout.astro"
+const item = ['Rojo','Verde', 'Amarillo','Morado']
+const miestilo = "estilo-de-la-lista"
+---
+
+<Layout titlepage ="Astro Web Page">
+	<Titulo />
+	<p>Esta es la pagina principal de la web</p>
+	<br><br><br>
+	<Card nombre="Luis" puesto="Ingeniero de software" avatar={true} />
+	<br><br><br>
+	<Card nombre="Ana" puesto="Administradora de base de datos" avatar={false} >
+		<p slot="desc">Lorem, ipsum dolor sit amet consectetur
+			 adipisicing elit. Molestias corrupti accusamus qui similique, nam nesciunt. Quo obcaecati iste ea quam sit, 
+			 vero, quod dolores, excepturi officiis reiciendis vitae totam at?</p>
+	</Card>
+</Layout>
+

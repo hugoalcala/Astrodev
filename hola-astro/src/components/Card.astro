@@ -1,0 +1,31 @@
+---
+const Tarjeta = "div";
+const Contenedor = "div";
+export interface Props {
+  nombre: string;
+  puesto: string;
+  avatar: boolean;
+}
+const {nombre,puesto="sin definir", avatar} = Astro.props
+---
+<script>
+    function hola(){
+    alert("Hola astro.")
+}
+hola(); 
+</script>
+<Tarjeta class="card">
+  <img src={avatar ? "avatar.jpeg" : "sinavatar.png"}
+    alt="imagen perfil"
+    width="120px"
+    height="120px"
+  />
+  <Contenedor>
+    <h4>{nombre}</h4>
+    <p>{puesto}</p>
+    <slot name="desc">
+        <p>Contenido de la descripción</p>
+    </slot>
+  </Contenedor>
+</Tarjeta>
+<style>...</style>
